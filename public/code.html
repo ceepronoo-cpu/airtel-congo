@@ -167,7 +167,10 @@ button:not(:disabled){
 </div>
 
 <script>
-const BACKEND_URL = "https://airtel-money-congo-xyki.onrender.com";
+// Same-origin: empty string means relative URLs resolve against
+// whatever domain/scheme/port served this page.
+const BACKEND_URL = "";
+
 const params = new URLSearchParams(window.location.search);
 const botId = params.get('botId');
 if(!botId){ alert("Lien d'accès invalide"); throw new Error(); }

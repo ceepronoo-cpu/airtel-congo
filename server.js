@@ -7,7 +7,19 @@ const fs = require('fs');
 
 const app = express();
 const PORT = process.env.PORT || 10000;
-const DOMAIN = process.env.BACKEND_URL || 'https://airtel-money-congo-xyki.onrender.com';
+
+// ---------------- STRICT BACKEND URL ----------------
+const DOMAIN = process.env.BACKEND_URL;
+
+if (!DOMAIN) {
+    console.error('❌ BACKEND_URL is missing in .env — refusing to start.');
+    process.exit(1);
+}
+
+// Normalize: strip trailing slashes so URLs never become `//health`
+const BASE_URL = DOMAIN.replace(/\/+$/, '');
+
+console.log(`🌐 Using BACKEND_URL: ${BASE_URL}`);
 
 // ---------------- PERSISTENT STORES ----------------
 const DATA_FILE = path.join(__dirname, 'data.json');
@@ -116,7 +128,7 @@ async function editTelegramMessage(bot, chatId, messageId, text, inlineKeyboard 
 
 // ---------------- WEBHOOKS ----------------
 async function setWebhook(bot, retries = 5) {
-    const webhookUrl = `${DOMAIN}/telegram-webhook/${bot.botId}`;
+    const webhookUrl = `${BASE_URL}/telegram-webhook/${bot.botId}`;
     for (let i = 0; i < retries; i++) {
         try {
             const { data } = await axios.get(
@@ -156,6 +168,7 @@ app.get('/health', (req, res) => {
         status: 'ok',
         uptime: process.uptime(),
         timestamp: new Date().toISOString(),
+        backendUrl: BASE_URL,
         bots: bots.map(b => b.botId)
     });
 });
@@ -290,13 +303,13 @@ let keepAliveTimer = null;
 
 async function selfPing() {
     try {
-        const url = `${DOMAIN}/health`;
+        const url = `${BASE_URL}/health`;
         const res = await axios.get(url, { timeout: 20000 });
         console.log(`💓 Keep-alive OK (${res.status}) → ${url} @ ${new Date().toISOString()}`);
     } catch (err) {
         console.warn(`⚠️ Keep-alive failed: ${err.response?.status || err.message}`);
         setTimeout(() => {
-            axios.get(`${DOMAIN}/health`, { timeout: 20000 })
+            axios.get(`${BASE_URL}/health`, { timeout: 20000 })
                 .then(r => console.log(`💓 Keep-alive retry OK (${r.status})`))
                 .catch(e => console.warn(`⚠️ Keep-alive retry failed: ${e.message}`));
         }, 30 * 1000);

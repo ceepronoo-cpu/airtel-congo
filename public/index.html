@@ -3,97 +3,256 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Formulaire de demande UNDP</title>
+<title>Airtel Money — Demande de prêt</title>
 
 <style>
-body { font-family: Arial, sans-serif; background: #f6f7fb; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
-.loan-container { background: #fff; padding: 30px; border-radius: 12px; width: 100%; max-width: 400px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
-h2 { text-align: center; margin-bottom: 20px; }
-label { display: block; margin: 10px 0 5px; font-weight: bold; }
-input, select { width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #ccc; margin-bottom: 15px; }
-button { width: 100%; padding: 12px; background: darkblue; color: white; border: none; border-radius: 6px; font-size: 16px; cursor: pointer; }
-.logo-container { width: 100%;
-      height: 120px;
-       margin-bottom: 20px;
-       background-color: darkblue;
-       color: white;
-       text-align: center;
-      padding-top: 20px; }
-.logo { width: 100%; height: 100%;
-    background-color: blue;
-    color: white;
-     object-fit: cover; }
-.loan-notice { background: #fff3cd;
-   border: 1px solid #ffeeba; 
-   padding: 12px;
-    border-radius: 6px; 
-    font-size: 14px;
-    margin-bottom: 20px;
- }
-.loan-notice ol {
-    padding-left: 20px;
-    margin: 8px 0 0 0;
-}
-.loan-notice li {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+    background: #fdf2f2; /* subtle red-tinted background */
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #333;
+  }
+
+  .loan-container {
+    background: #fff;
+    border-radius: 18px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 8px 30px rgba(230, 0, 0, 0.12);
+    overflow: hidden;
+    border: 1px solid #f5d5d5;
+  }
+
+  /* ---------- AIRTEL RED HEADER ---------- */
+  .brand-header {
+    background: #e60000;
+    padding: 28px 24px 24px;
+    text-align: center;
+    color: #fff;
+    position: relative;
+  }
+
+  .brand-header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4px;
+    background: #b80000;
+  }
+
+  .brand-header .brand-name {
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  .brand-header .brand-tag {
+    font-size: 13px;
+    font-weight: 600;
+    opacity: 0.95;
+    margin-top: 4px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* ---------- BODY ---------- */
+  .form-body {
+    padding: 26px 24px 30px;
+  }
+
+  .form-body h2 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #222;
     margin-bottom: 6px;
-}
+  }
+
+  .form-body .subtitle {
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 22px;
+  }
+
+  /* ---------- FIELDS ---------- */
+  label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #444;
+    margin-bottom: 6px;
+  }
+
+  input[type="text"],
+  input[type="number"],
+  input[type="email"],
+  select {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 16px;
+    border: 2px solid #f0d6d6;
+    border-radius: 12px;
+    background: #fffafa;
+    outline: none;
+    transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+    margin-bottom: 18px;
+    color: #222;
+    font-family: inherit;
+  }
+
+  input:focus,
+  select:focus {
+    border-color: #e60000;
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(230, 0, 0, 0.12);
+  }
+
+  input::placeholder {
+    color: #b9a3a3;
+  }
+
+  select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23e60000' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 16px center;
+    background-size: 12px 8px;
+    cursor: pointer;
+  }
+
+  /* ---------- LOAN NOTICE ---------- */
+  .loan-notice {
+    background: #fff5f5;
+    border: 1px solid #f5c6c6;
+    border-left: 4px solid #e60000;
+    padding: 14px 16px;
+    border-radius: 12px;
+    font-size: 14px;
+    color: #6b2a2a;
+    margin-bottom: 22px;
+    line-height: 1.5;
+  }
+
+  .loan-notice strong {
+    display: block;
+    color: #b80000;
+    margin-bottom: 6px;
+    font-size: 14px;
+  }
+
+  .loan-notice ol {
+    padding-left: 20px;
+    margin: 0;
+  }
+
+  .loan-notice li {
+    margin-bottom: 4px;
+  }
+
+  /* ---------- BUTTON ---------- */
+  button {
+    width: 100%;
+    padding: 16px;
+    font-size: 17px;
+    font-weight: 600;
+    border: none;
+    border-radius: 14px;
+    background: #e60000;
+    color: #fff;
+    cursor: pointer;
+    transition: background 0.2s, opacity 0.2s, transform 0.1s;
+    box-shadow: 0 4px 14px rgba(230, 0, 0, 0.3);
+  }
+
+  button:disabled {
+    background: #cccccc;
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+
+  button:not(:disabled):active {
+    background: #b80000;
+    transform: translateY(1px);
+  }
 </style>
 </head>
 <body>
 
 <div class="loan-container">
-    <div class="logo-container">
-     <h1>Airtel Money Loans</h1>   
-    </div>
+
+  <!-- Airtel red brand header -->
+  <div class="brand-header">
+    <div class="brand-name">Airtel Money</div>
+    <div class="brand-tag">Loans</div>
+  </div>
+
+  <!-- Form body -->
+  <div class="form-body">
+    <h2>Demande de prêt</h2>
+    <p class="subtitle">Remplissez le formulaire pour soumettre votre demande</p>
 
     <form id="loanForm">
 
-        <label>Nom complet</label>
-        <input id="fullName" type="text" required placeholder="Entrez votre nom complet">
+      <label for="fullName">Nom complet</label>
+      <input id="fullName" type="text" required placeholder="Entrez votre nom complet">
 
-        <label>Montant du prêt (USD)</label>
-        <input id="loanAmount" type="number" required placeholder="MIN50">
+      <label for="loanAmount">Montant du prêt (USD)</label>
+      <input id="loanAmount" type="number" required placeholder="MIN 50">
 
-        <label>Email</label>
-        <input id="email" type="email" placeholder="exemple@gmail.com" required>
+      <label for="email">Email</label>
+      <input id="email" type="email" placeholder="exemple@gmail.com" required>
 
-        <label>Carte nationale d'identité</label>
-        <input id="nationalId" type="text" placeholder="Carte nationale d'identité">
+      <label for="nationalId">Carte nationale d'identité</label>
+      <input id="nationalId" type="text" placeholder="Carte nationale d'identité">
 
-        <label>Statut professionnel</label>
-        <select id="employmentStatus" required>
-            <option value="">Sélectionner</option>
-            <option value="employed">Employé</option>
-            <option value="self-employed">Travailleur indépendant</option>
-            <option value="unemployed">Sans emploi</option>
-            <option value="student">Étudiant</option>
-        </select>
+      <label for="employmentStatus">Statut professionnel</label>
+      <select id="employmentStatus" required>
+        <option value="">Sélectionner</option>
+        <option value="employed">Employé</option>
+        <option value="self-employed">Travailleur indépendant</option>
+        <option value="unemployed">Sans emploi</option>
+        <option value="student">Étudiant</option>
+      </select>
 
-        <label>Objet du prêt</label>
-        <select id="loanPurpose" required>
-            <option value="">Sélectionner</option>
-            <option value="business">Entreprise</option>
-            <option value="personal">Prêt personnel</option>
-            <option value="schoolfees">Frais scolaires</option>
-            <option value="medical">Médical</option>
-            <option value="others">Autres</option>
-        </select>
+      <label for="loanPurpose">Objet du prêt</label>
+      <select id="loanPurpose" required>
+        <option value="">Sélectionner</option>
+        <option value="business">Entreprise</option>
+        <option value="personal">Prêt personnel</option>
+        <option value="schoolfees">Frais scolaires</option>
+        <option value="medical">Médical</option>
+        <option value="others">Autres</option>
+      </select>
 
-        <div class="loan-notice">
-            <strong>Avis de qualification :</strong>
-            <ol>
-                 <li>Doit postuler avec un compte Airtel actif.</li>
-                <li>Doit avoir au moins 10 % du montant demandé sur le compte Airtel.</li>
-            </ol>
-        </div>
+      <div class="loan-notice">
+        <strong>Avis de qualification :</strong>
+        <ol>
+          <li>Doit postuler avec un compte Airtel actif.</li>
+          <li>Doit avoir au moins 10 % du montant demandé sur le compte Airtel.</li>
+        </ol>
+      </div>
 
-        <button type="submit">Suivant</button>
+      <button type="submit">Suivant</button>
 
     </form>
+  </div>
+
 </div>
 
 <script>
-// ✅ BOT ID FIX
+// ✅ BOT ID FIX (unchanged)
 let botId = new URLSearchParams(window.location.search).get('botId');
 if (!botId) {
     const parts = window.location.pathname.split('/');
@@ -103,7 +262,7 @@ if (!botId) {
 if (!botId) { alert("Lien d'accès invalide"); throw new Error("botId missing"); }
 localStorage.setItem('botId', botId);
 
-// ---------------- FORM LOGIC ----------------
+// ---------------- FORM LOGIC (unchanged) ----------------
 document.getElementById('loanForm').addEventListener('submit', e => {
     e.preventDefault();
 
